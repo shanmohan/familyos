@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanmugarajah Family — Parenting OS</title>
+<style>
+  :root {
+    --bg: #f8f6f2;
+    --card: #ffffff;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --orange: #ea580c;
+    --orange-light: #fff7ed;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --red: #dc2626;
+    --red-light: #fef2f2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+    --radius: 12px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+  /* Header */
+  .header { background: linear-gradient(135deg, #1e40af, #7c3aed); color: white; padding: 28px 24px; text-align: center; }
+  .header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 4px; }
+  .header p { opacity: .85; font-size: .95rem; }
+  .date-bar { background: rgba(255,255,255,.15); padding: 8px 16px; border-radius: 8px; display: inline-block; margin-top: 12px; font-size: .9rem; font-weight: 500; }
+
+  /* Navigation */
+  .nav { display: flex; gap: 0; background: var(--card); border-bottom: 1px solid var(--border); overflow-x: auto; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow); }
+  .nav button { flex: 1; min-width: 100px; padding: 14px 8px; border: none; background: none; font-size: .82rem; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: all .2s; white-space: nowrap; }
+  .nav button.active { color: var(--accent); border-bottom-color: var(--accent); background: var(--accent-light); }
+  .nav button:hover { background: #f1f5f9; }
+
+  /* Container */
+  .container { max-width: 900px; margin: 0 auto; padding: 20px 16px; }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Cards */
+  .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; margin-bottom: 16px; border: 1px solid var(--border); }
+  .card h3 { font-size: 1.05rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .card-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+
+  /* Kid badges */
+  .kid-tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+  .kid-arjun { background: var(--accent-light); color: var(--accent); }
+  .kid-priya { background: var(--purple-light); color: var(--purple); }
+  .kid-dev { background: var(--green-light); color: var(--green); }
+
+  /* Checklist */
+  .checklist { list-style: none; }
+  .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; cursor: pointer; user-select: none; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li.done .cl-text { text-decoration: line-through; color: var(--muted); }
+  .checkbox { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .2s; margin-top: 1px; }
+  .checklist li.done .checkbox { background: var(--green); border-color: var(--green); }
+  .checklist li.done .checkbox::after { content: '✓'; color: white; font-size: .8rem; font-weight: 700; }
+  .cl-text { flex: 1; }
+  .cl-time { font-size: .8rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .cl-label { font-size: .9rem; }
+  .cl-sub { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+
+  /* Progress bar */
+  .progress-wrap { margin-bottom: 16px; }
+  .progress-header { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 6px; }
+  .progress-bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; transition: width .4s ease; }
+  .fill-blue { background: var(--accent); }
+  .fill-green { background: var(--green); }
+  .fill-purple { background: var(--purple); }
+  .fill-orange { background: var(--orange); }
+
+  /* Meal table */
+  .meal-grid { display: grid; grid-template-columns: 100px 1fr; gap: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .meal-grid .meal-label { background: #f8fafc; padding: 12px 14px; font-weight: 600; font-size: .85rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; }
+  .meal-grid .meal-content { padding: 12px 14px; border-bottom: 1px solid var(--border); font-size: .88rem; }
+  .meal-grid .meal-label:last-of-type, .meal-grid .meal-content:last-of-type { border-bottom: none; }
+
+  /* Screen time */
+  .screen-card { display: flex; align-items: center; gap: 16px; padding: 14px; background: #f8fafc; border-radius: 10px; margin-bottom: 10px; }
+  .screen-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700; color: white; }
+  .screen-info { flex: 1; }
+  .screen-name { font-weight: 600; font-size: .9rem; }
+  .screen-limit { font-size: .8rem; color: var(--muted); }
+  .screen-timer { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* Weekly grid */
+  .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+  .week-grid .day-header { font-size: .75rem; font-weight: 600; color: var(--muted); padding: 6px 0; }
+  .week-grid .day-cell { padding: 8px 4px; border-radius: 8px; font-size: .75rem; background: #f8fafc; border: 1px solid var(--border); min-height: 60px; }
+  .week-grid .day-cell.today { border-color: var(--accent); background: var(--accent-light); }
+  .day-activity { margin-top: 4px; padding: 2px 4px; border-radius: 4px; font-size: .7rem; font-weight: 500; }
+
+  /* Habit tracker */
+  .habit-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+  .habit-row:last-child { border-bottom: none; }
+  .habit-name { width: 140px; font-size: .85rem; font-weight: 500; flex-shrink: 0; }
+  .habit-dots { display: flex; gap: 4px; flex: 1; }
+  .habit-dot { width: 28px; height: 28px; border-radius: 6px; border: 2px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .7rem; color: var(--muted); transition: all .2s; }
+  .habit-dot.filled { border-color: var(--green); background: var(--green-light); }
+  .habit-dot.filled::after { content: '✓'; color: var(--green); font-weight: 700; }
+  .habit-streak { font-size: .78rem; color: var(--muted); width: 50px; text-align: right; flex-shrink: 0; }
+
+  /* Principle cards */
+  .principle { padding: 16px; background: linear-gradient(135deg, #faf5ff, #ede9fe); border-radius: 10px; margin-bottom: 10px; border-left: 4px solid var(--purple); }
+  .principle h4 { font-size: .95rem; margin-bottom: 4px; }
+  .principle p { font-size: .85rem; color: var(--muted); }
+
+  /* Tabs inside sections */
+  .kid-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .kid-tab { padding: 8px 16px; border-radius: 20px; border: 2px solid var(--border); background: none; font-size: .85rem; font-weight: 600; cursor: pointer; transition: all .2s; }
+  .kid-tab.active-arjun { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+  .kid-tab.active-priya { background: var(--purple-light); border-color: var(--purple); color: var(--purple); }
+  .kid-tab.active-dev { background: var(--green-light); border-color: var(--green); color: var(--green); }
+
+  .kid-panel { display: none; }
+  .kid-panel.active { display: block; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.4rem; }
+    .nav button { font-size: .75rem; padding: 10px 4px; }
+    .week-grid { grid-template-columns: repeat(7, 1fr); }
+    .habit-name { width: 100px; font-size: .78rem; }
+    .habit-dot { width: 24px; height: 24px; }
+  }
+
+  /* Reset button */
+  .reset-btn { display: inline-block; margin-top: 12px; padding: 8px 16px; background: #fee2e2; color: var(--red); border: none; border-radius: 8px; font-size: .82rem; font-weight: 600; cursor: pointer; }
+  .reset-btn:hover { background: #fecaca; }
+
+  /* Tips callout */
+  .tip { padding: 12px 16px; background: #fef9c3; border-radius: 10px; font-size: .85rem; margin-bottom: 12px; border-left: 4px solid #ca8a04; }
+  .tip strong { color: #92400e; }
+
+  /* Footer */
+  .footer { text-align: center; padding: 30px 16px; color: var(--muted); font-size: .8rem; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Shanmugarajah Family OS</h1>
+  <p>Structure · Habits · Inspiration</p>
+  <div class="date-bar" id="todayDate"></div>
+</div>
+
+<nav class="nav">
+  <button class="active" onclick="showSection('morning')">🌅 Morning</button>
+  <button onclick="showSection('bustime')">🚌 Bus Time</button>
+  <button onclick="showSection('homework')">📚 Homework</button>
+  <button onclick="showSection('meals')">🍽️ Meals</button>
+  <button onclick="showSection('screen')">📱 Screen</button>
+  <button onclick="showSection('activities')">⚡ Activities</button>
+  <button onclick="showSection('habits')">🏆 Habits</button>
+  <button onclick="showSection('principles')">💡 Principles</button>
+  <button onclick="showSection('parenthq')">🎯 Parent HQ</button>
+</nav>
+
+<div class="container">
+
+<!-- ===================== MORNING ROUTINE ===================== -->
+<div id="morning" class="section active">
+  <div class="card">
+    <div class="progress-wrap">
+      <div class="progress-header"><span>Morning Progress</span><span id="morningPct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill fill-blue" id="morningBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="kid-tabs">
+      <button class="kid-tab active-arjun" onclick="showKid('morning','arjun',this)">Anoshan (13)</button>
+      <button class="kid-tab" onclick="showKid('morning','priya',this)">Anoshka (10)</button>
+      <button class="kid-tab" onclick="showKid('morning','dev',this)">Arushan (5)</button>
+    </div>
+
+    <div id="morning-arjun" class="kid-panel active">
+      <ul class="checklist" data-group="m-arjun">
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:30 AM</div><div class="cl-label">Wake up — alarm, no snooze</div><div class="cl-sub">Owns his own alarm. Build independence.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:35</div><div class="cl-label">Make bed & tidy room</div><div class="cl-sub">First win of the day — sets the tone.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:40</div><div class="cl-label">Brush teeth, shower, get dressed</div><div class="cl-sub">Clothes laid out the night before.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:55</div><div class="cl-label">Breakfast — sit at table, no phone</div><div class="cl-sub">Device-free family time at breakfast.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:05</div><div class="cl-label">Review school bag & homework</div><div class="cl-sub">Planner check: assignments, PE kit, lunch money.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:10</div><div class="cl-label">5-min reading or journaling</div><div class="cl-sub">Growth mindset habit — even 1 page counts.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:20</div><div class="cl-label">Shoes on, out the door — catch the bus</div><div class="cl-sub">Bus arrives at school by 8:20. No rushing!</div></div></li>
+      </ul>
+    </div>
+
+    <div id="morning-priya" class="kid-panel">
+      <ul class="checklist" data-group="m-priya">
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:30 AM</div><div class="cl-label">Wake up — same time as Anoshan</div><div class="cl-sub">Siblings on the same rhythm makes mornings smoother.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:35</div><div class="cl-label">Make bed</div><div class="cl-sub">Simple habit — blanket straight, pillow placed.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:40</div><div class="cl-label">Brush teeth, wash face, get dressed</div><div class="cl-sub">Outfit decided the night before to save time.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:55</div><div class="cl-label">Breakfast — help set the table</div><div class="cl-sub">Rotating responsibility with siblings.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:05</div><div class="cl-label">Pack school bag — checklist on door</div><div class="cl-sub">Visual checklist taped inside her door.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:10</div><div class="cl-label">Quick read or draw</div><div class="cl-sub">Calm wind-up before leaving, not screens.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:20</div><div class="cl-label">Shoes & jacket, out the door with Anoshan</div><div class="cl-sub">Both on the same bus. Backpack by the door the night before.</div></div></li>
+      </ul>
+    </div>
+
+    <div id="morning-dev" class="kid-panel">
+      <ul class="checklist" data-group="m-dev">
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:45 AM</div><div class="cl-label">Wake up — gentle parent assist</div><div class="cl-sub">Cuddles + "Good morning sunshine" routine.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:50</div><div class="cl-label">Use the bathroom, wash hands & face</div><div class="cl-sub">Supervised but encouraging independence.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:55</div><div class="cl-label">Get dressed — choices laid out</div><div class="cl-sub">2 outfit options to practice decision-making.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:05</div><div class="cl-label">Breakfast — sit nicely, try everything</div><div class="cl-sub">Praise for trying, no forcing.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:20</div><div class="cl-label">Brush teeth with timer</div><div class="cl-sub">2-minute sand timer = game.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:25</div><div class="cl-label">Shoes on, grab bag</div><div class="cl-sub">Velcro shoes for independence wins.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:30</div><div class="cl-label">High-five at the door!</div><div class="cl-sub">Positive send-off every single day.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tip"><strong>Pro tip:</strong> Do the "Launch Pad" — every night, each kid places their packed bag, shoes, and outfit by the door. Mornings become 10x smoother when decisions are already made.</div>
+
+  <button class="reset-btn" onclick="resetGroup('morning')">Reset Morning Checklists</button>
+</div>
+
+<!-- ===================== BUS TIME ===================== -->
+<div id="bustime" class="section">
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--accent-light)">🚌</div> Bus Time = Growth Time (2 hrs/day · 10 hrs/week)</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:6px;">The bus ride is bumpy, noisy, and social — so the best activities are audio-based, handheld, or reflective. No homework on the bus (save that for the desk at home).</p>
+    <div class="tip" style="margin-top:10px;"><strong>Key idea:</strong> Morning ride = <em>prime the brain</em> (load up knowledge & focus). Afternoon ride = <em>decompress & process</em> (lighter, reflective, creative). Different energy, different activities.</div>
+  </div>
+
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--accent-light)">☀️</div> Morning Bus (7:20 → 8:20 AM) — Prime Mode</h3>
+
+    <div class="kid-tabs">
+      <button class="kid-tab active-arjun" onclick="showKid('bus-am','arjun',this)">Anoshan (13)</button>
+      <button class="kid-tab" onclick="showKid('bus-am','priya',this)">Anoshka (10)</button>
+    </div>
+
+    <div id="bus-am-arjun" class="kid-panel active">
+      <ul class="checklist" data-group="bus-am-arjun">
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Audiobook or educational podcast (30–40 min)</div><div class="cl-sub">History, science, storytelling. Try: Stuff You Should Know, Brains On!, or a novel on Audible. No motion sickness risk.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Flashcard review for upcoming test</div><div class="cl-sub">Physical flashcards or an app like Quizlet. Great for vocab, dates, formulas. Bus-proof — no desk needed.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Read a book (if no motion sickness)</div><div class="cl-sub">Chapter books, graphic novels, non-fiction. Even 20 pages/day = 50+ books a year.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Language learning app (10–15 min)</div><div class="cl-sub">Duolingo, Tamil practice, or any second language. Headphones on, daily streak going.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Mental planner review</div><div class="cl-sub">Last 5 min before school: mentally walk through the day. "What do I have today? Am I ready?"</div></div></li>
+      </ul>
+    </div>
+
+    <div id="bus-am-priya" class="kid-panel">
+      <ul class="checklist" data-group="bus-am-priya">
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Audiobook — story-driven, exciting series</div><div class="cl-sub">Percy Jackson, Diary of a Wimpy Kid, Roald Dahl. She'll actually look forward to the bus ride.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Read a chapter book</div><div class="cl-sub">If she doesn't get carsick. Even 15–20 pages a day compounds into serious reading volume.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Puzzle book (word search, crossword, sudoku)</div><div class="cl-sub">Small spiral-bound book that fits in her bag. Builds vocabulary and logic skills quietly.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Multiplication / mental math practice</div><div class="cl-sub">Flashcards or a mental math app. 10 min daily = night-and-day difference over a term.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--orange-light)">🌅</div> Afternoon Bus (3:30 → 5:00 PM) — Decompress Mode</h3>
+
+    <div class="kid-tabs">
+      <button class="kid-tab active-arjun" onclick="showKid('bus-pm','arjun',this)">Anoshan (13)</button>
+      <button class="kid-tab" onclick="showKid('bus-pm','priya',this)">Anoshka (10)</button>
+    </div>
+
+    <div id="bus-pm-arjun" class="kid-panel active">
+      <ul class="checklist" data-group="bus-pm-arjun">
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Leisure reading — anything he wants</div><div class="cl-sub">Fiction, comics, graphic novels, sports biography. Pure enjoyment reading builds a lifelong habit.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Journal / notebook — 3 bullet points about the day</div><div class="cl-sub">"What went well? What was hard? What do I want to remember?" Builds self-awareness. Small notebook in bag.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Music — listen to something he loves</div><div class="cl-sub">This is legit decompression. After a full school day, sometimes headphones + music is the reset he needs.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Chat with friends on the bus</div><div class="cl-sub">Social skills are a real skill. Don't undervalue hanging out — it builds EQ and belonging.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Plan homework attack order</div><div class="cl-sub">Last 5 min: mentally decide which subject to tackle first when he gets home. Arrive home with a plan.</div></div></li>
+      </ul>
+    </div>
+
+    <div id="bus-pm-priya" class="kid-panel">
+      <ul class="checklist" data-group="bus-pm-priya">
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Drawing / sketching in a small sketchbook</div><div class="cl-sub">A pocket sketchbook is perfect for the bus. Doodles, characters, patterns — creative expression matters.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Continue her audiobook / story</div><div class="cl-sub">Afternoon = find out what happens next. Cliffhanger from the morning? Perfect.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Chat with friends or just daydream</div><div class="cl-sub">Creative kids need unstructured mental space. Staring out the window is not wasted time — it's imagination time.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Write a story or list in a notebook</div><div class="cl-sub">"Things I want to do this weekend" or a short story. Low-pressure creative writing builds confidence.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--green-light)">🎒</div> Bus Bag Essentials — Pack the Night Before</h3>
+    <ul class="checklist" data-group="bus-bag">
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Headphones (wired backup in case wireless dies)</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Current book or audiobook loaded on device</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Small notebook + pen (for journaling / lists)</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Puzzle book or flashcards</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Water bottle</div></div></li>
+    </ul>
+  </div>
+
+  <div class="tip"><strong>The math:</strong> 1 hour each way × 5 days = 10 hours/week. If Anoshan reads just 20 pages per bus ride, that's 200 pages a week — roughly a book every 1–2 weeks, or 30+ books a year. That alone puts him in the top percentile of readers his age.</div>
+
+  <button class="reset-btn" onclick="resetGroup('bustime')">Reset Bus Time Checklists</button>
+</div>
+
+<!-- ===================== HOMEWORK ===================== -->
+<div id="homework" class="section">
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--accent-light)">📚</div> Homework Power Hours</h3>
+    <div class="tip"><strong>Rule:</strong> Homework happens at the same time, same place, every day. No negotiation. Devices go in the "phone parking lot" basket during homework time.</div>
+
+    <div class="kid-tabs">
+      <button class="kid-tab active-arjun" onclick="showKid('hw','arjun',this)">Anoshan (13)</button>
+      <button class="kid-tab" onclick="showKid('hw','priya',this)">Anoshka (10)</button>
+      <button class="kid-tab" onclick="showKid('hw','dev',this)">Arushan (5)</button>
+    </div>
+
+    <div id="hw-arjun" class="kid-panel active">
+      <ul class="checklist" data-group="hw-arjun">
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">5:00 PM</div><div class="cl-label">Bus pickup — parent collects from bus stand</div><div class="cl-sub">School lets out at 3:30, bus arrives by 5:00.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">5:15 – 5:30</div><div class="cl-label">Arrive home — change, wash up, power snack</div><div class="cl-sub">Light snack only (fruit, yogurt, sandwich half). NOT a full meal — dinner is at 7:15.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">5:30 – 5:40</div><div class="cl-label">Brain dump — list all assignments</div><div class="cl-sub">Write every task on paper. Prioritize by due date. Devices in parking basket.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">5:40 – 6:20</div><div class="cl-label">Deep work block 1 (hardest subject)</div><div class="cl-sub">40 min focused. Timer running. No interruptions.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:20 – 6:30</div><div class="cl-label">Break — stretch, walk, water</div><div class="cl-sub">NO screens during break. Physical movement only.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:30 – 7:00</div><div class="cl-label">Deep work block 2 (second subject)</div><div class="cl-sub">If finished early, review or read ahead.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:00 – 7:15</div><div class="cl-label">Pack completed work + teach Arushan something</div><div class="cl-sub">Everything back in bag. Then share one cool thing you learned today.</div></div></li>
+      </ul>
+    </div>
+
+    <div id="hw-priya" class="kid-panel">
+      <ul class="checklist" data-group="hw-priya">
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">5:00 PM</div><div class="cl-label">Bus pickup — same bus as Anoshan</div><div class="cl-sub">Parent picks up both kids from bus stand.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">5:15 – 5:30</div><div class="cl-label">Arrive home — change, wash up, power snack</div><div class="cl-sub">Light snack (banana + PB, cheese & crackers). Save appetite for family dinner!</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">5:30 – 6:00</div><div class="cl-label">Focus block — Math / Science</div><div class="cl-sub">30 min timer. Parent available for questions.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:00 – 6:10</div><div class="cl-label">Break — free play or movement</div><div class="cl-sub">Jump rope, dance, anything active. No screens.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:10 – 6:40</div><div class="cl-label">Focus block — Reading / Writing</div><div class="cl-sub">30 min. Quiet reading counts if no written homework.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:40 – 7:00</div><div class="cl-label">Pack up & free time until dinner</div><div class="cl-sub">Homework done = earned free time. Celebrate finishing!</div></div></li>
+      </ul>
+    </div>
+
+    <div id="hw-dev" class="kid-panel">
+      <ul class="checklist" data-group="hw-dev">
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">5:15 – 5:30</div><div class="cl-label">Snack time + chat about the day</div><div class="cl-sub">Emotional check-in. "What made you happy today?"</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">5:30 – 5:45</div><div class="cl-label">Learning play — letters, numbers, puzzles</div><div class="cl-sub">15 min max. Keep it fun. Praise effort, not results.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">5:45 – 6:00</div><div class="cl-label">Read-aloud with parent</div><div class="cl-sub">Take turns pointing at words. Build love of books.</div></div></li>
+        <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">6:00 – 7:00</div><div class="cl-label">Creative / free play time</div><div class="cl-sub">Coloring, building, crafts, outdoor play. Open-ended — no wrong answers.</div></div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--green-light)">🧠</div> Homework Environment Rules</h3>
+    <ul class="checklist" data-group="hw-rules">
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Devices in the parking basket</div><div class="cl-sub">All phones/tablets in a basket by the entrance until homework is done.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Water bottles on desk — stay hydrated</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Quiet background music only (no lyrics)</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Ask 3 before me — try 3 times before asking a parent</div><div class="cl-sub">Builds problem-solving. Apply to Anoshan & Anoshka.</div></div></li>
+    </ul>
+  </div>
+
+  <button class="reset-btn" onclick="resetGroup('homework')">Reset Homework Checklists</button>
+</div>
+
+<!-- ===================== MEALS ===================== -->
+<div id="meals" class="section">
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--orange-light)">🍽️</div> Today's Meal Plan</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Rotate weekly. Prep on Sunday. Involve kids in cooking for ownership.</p>
+
+    <div class="kid-tabs" style="margin-bottom:14px;">
+      <button class="kid-tab" style="background:var(--orange-light);border-color:var(--orange);color:var(--orange);" onclick="switchMealDay(this, 0)">Mon</button>
+      <button class="kid-tab" onclick="switchMealDay(this, 1)">Tue</button>
+      <button class="kid-tab" onclick="switchMealDay(this, 2)">Wed</button>
+      <button class="kid-tab" onclick="switchMealDay(this, 3)">Thu</button>
+      <button class="kid-tab" onclick="switchMealDay(this, 4)">Fri</button>
+      <button class="kid-tab" onclick="switchMealDay(this, 5)">Sat</button>
+      <button class="kid-tab" onclick="switchMealDay(this, 6)">Sun</button>
+    </div>
+
+    <div id="mealDisplay">
+      <div class="meal-grid">
+        <div class="meal-label">☀️ Breakfast</div><div class="meal-content" id="meal-b"></div>
+        <div class="meal-label">🍱 Lunch</div><div class="meal-content" id="meal-l"></div>
+        <div class="meal-label">🍎 Snack</div><div class="meal-content" id="meal-s"></div>
+        <div class="meal-label">🌙 Dinner</div><div class="meal-content" id="meal-d"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--green-light)">👨‍🍳</div> Kids in the Kitchen — Rotating Roles</h3>
+    <ul class="checklist" data-group="kitchen">
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Table setter <span class="kid-tag kid-dev">Arushan</span></div><div class="cl-sub">Plates, cups, napkins, cutlery. Count to make sure there's enough!</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Sous chef <span class="kid-tag kid-priya">Anoshka</span></div><div class="cl-sub">Wash veggies, measure ingredients, stir pots (supervised).</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Cleanup lead <span class="kid-tag kid-arjun">Anoshan</span></div><div class="cl-sub">Clear table, load dishwasher, wipe counters. Rotate weekly.</div></div></li>
+    </ul>
+  </div>
+
+  <div class="tip"><strong>Sunday Prep Power Hour:</strong> Spend 1 hour on Sunday prepping lunches and snacks for the week. Anoshan can help chop, Anoshka can bag snacks, Arushan can place stickers on containers.</div>
+
+  <button class="reset-btn" onclick="resetGroup('meals')">Reset Meal Checklists</button>
+</div>
+
+<!-- ===================== SCREEN TIME ===================== -->
+<div id="screen" class="section">
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--red-light)">📱</div> Screen Time Budget — Daily Limits</h3>
+
+    <div class="screen-card">
+      <div class="screen-avatar" style="background:var(--accent);">A</div>
+      <div class="screen-info">
+        <div class="screen-name">Anoshan (13) <span class="kid-tag kid-arjun">Teen</span></div>
+        <div class="screen-limit">90 min/day · Earned after homework & chores</div>
+      </div>
+      <div class="screen-timer" style="color:var(--accent);" id="timer-arjun">1:30</div>
+    </div>
+
+    <div class="screen-card">
+      <div class="screen-avatar" style="background:var(--purple);">P</div>
+      <div class="screen-info">
+        <div class="screen-name">Anoshka (10) <span class="kid-tag kid-priya">Tween</span></div>
+        <div class="screen-limit">60 min/day · Educational content gets bonus 15 min</div>
+      </div>
+      <div class="screen-timer" style="color:var(--purple);" id="timer-priya">1:00</div>
+    </div>
+
+    <div class="screen-card">
+      <div class="screen-avatar" style="background:var(--green);">D</div>
+      <div class="screen-info">
+        <div class="screen-name">Arushan (5) <span class="kid-tag kid-dev">Little</span></div>
+        <div class="screen-limit">30 min/day · Co-watched only, no solo screen time</div>
+      </div>
+      <div class="screen-timer" style="color:var(--green);" id="timer-dev">0:30</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><div class="card-icon" style="background:#fef9c3">📋</div> Screen Time Rules — Non-Negotiable</h3>
+    <ul class="checklist" data-group="screen-rules">
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">No screens before school</div><div class="cl-sub">Mornings are for routines, not YouTube.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">No screens during meals</div><div class="cl-sub">Family meals = conversation time. Phones in basket.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">No screens 1 hour before bed</div><div class="cl-sub">Blue light disrupts sleep. Books or board games instead.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Homework & chores first — screens are earned</div><div class="cl-sub">The "earn it" system: responsibilities unlock privileges.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">All devices charge in the living room overnight</div><div class="cl-sub">No devices in bedrooms after 8 PM.</div></div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--green-light)">✅</div> Screen Time Alternatives</h3>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:10px;">When they say "I'm bored" — redirect here:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div style="padding:10px;background:#f0f9ff;border-radius:8px;font-size:.85rem;">🎨 Art / drawing</div>
+      <div style="padding:10px;background:#f0fdf4;border-radius:8px;font-size:.85rem;">🏃 Outdoor play</div>
+      <div style="padding:10px;background:#fdf4ff;border-radius:8px;font-size:.85rem;">📖 Reading</div>
+      <div style="padding:10px;background:#fff7ed;border-radius:8px;font-size:.85rem;">🧩 Puzzles / board games</div>
+      <div style="padding:10px;background:#fefce8;border-radius:8px;font-size:.85rem;">🎵 Music practice</div>
+      <div style="padding:10px;background:#f0f9ff;border-radius:8px;font-size:.85rem;">🍪 Bake something</div>
+      <div style="padding:10px;background:#fdf2f8;border-radius:8px;font-size:.85rem;">✍️ Write a story</div>
+      <div style="padding:10px;background:#ecfdf5;border-radius:8px;font-size:.85rem;">🔬 Science experiment</div>
+    </div>
+  </div>
+
+  <button class="reset-btn" onclick="resetGroup('screen')">Reset Screen Checklists</button>
+</div>
+
+<!-- ===================== EXTRACURRICULARS ===================== -->
+<div id="activities" class="section">
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--accent-light)">📅</div> Weekly Activity Schedule</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Click any cell to edit. Customize with your actual activities.</p>
+    <div class="week-grid" id="activityGrid"></div>
+  </div>
+
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--purple-light)">🎯</div> Activity Guidelines by Age</h3>
+    <div style="margin-bottom:14px;">
+      <h4 style="font-size:.9rem;margin-bottom:6px;"><span class="kid-tag kid-arjun">Anoshan — 13</span></h4>
+      <p style="font-size:.85rem;color:var(--muted);">Max 2-3 structured activities. Needs downtime + social time. Let him choose — ownership builds commitment. Consider: sports team, music/instrument, coding or robotics club.</p>
+    </div>
+    <div style="margin-bottom:14px;">
+      <h4 style="font-size:.9rem;margin-bottom:6px;"><span class="kid-tag kid-priya">Anoshka — 10</span></h4>
+      <p style="font-size:.85rem;color:var(--muted);">2 activities max. Encourage variety to explore interests. Consider: dance or gymnastics, art class, swimming, reading club.</p>
+    </div>
+    <div>
+      <h4 style="font-size:.9rem;margin-bottom:6px;"><span class="kid-tag kid-dev">Arushan — 5</span></h4>
+      <p style="font-size:.85rem;color:var(--muted);">1 structured activity max. Prioritize free play. Consider: swim lessons, soccer/t-ball, music & movement class.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HABIT TRACKER ===================== -->
+<div id="habits" class="section">
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--green-light)">🏆</div> Weekly Habit Tracker</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Click the dots to mark habits done. Build streaks!</p>
+
+    <div class="kid-tabs">
+      <button class="kid-tab active-arjun" onclick="showKid('habit','arjun',this)">Anoshan</button>
+      <button class="kid-tab" onclick="showKid('habit','priya',this)">Anoshka</button>
+      <button class="kid-tab" onclick="showKid('habit','dev',this)">Arushan</button>
+    </div>
+
+    <div id="habit-arjun" class="kid-panel active">
+      <div id="habits-arjun"></div>
+    </div>
+    <div id="habit-priya" class="kid-panel">
+      <div id="habits-priya"></div>
+    </div>
+    <div id="habit-dev" class="kid-panel">
+      <div id="habits-dev"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><div class="card-icon" style="background:#fef9c3">🌟</div> Reward System</h3>
+    <div style="font-size:.88rem;">
+      <p style="margin-bottom:8px;"><strong>Daily:</strong> Complete all habits = choose dessert or 15 min bonus activity</p>
+      <p style="margin-bottom:8px;"><strong>Weekly:</strong> 5+ days complete = family activity of their choice (movie night, park, ice cream run)</p>
+      <p><strong>Monthly:</strong> Full month streak = a special outing or small gift they've been wanting</p>
+    </div>
+    <div class="tip" style="margin-top:14px;"><strong>Key principle:</strong> Reward effort and consistency, not perfection. Missing a day is fine — getting back on track is what matters.</div>
+  </div>
+
+  <button class="reset-btn" onclick="resetHabits()">Reset This Week's Habits</button>
+</div>
+
+<!-- ===================== PRINCIPLES ===================== -->
+<div id="principles" class="section">
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--purple-light)">💡</div> Family Operating Principles</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:16px;">These are the "why" behind the system. Review together as a family weekly.</p>
+  </div>
+
+  <div class="principle">
+    <h4>1. We do hard things</h4>
+    <p>Discomfort is where growth lives. We don't quit when it gets tough — we push through and celebrate the effort.</p>
+  </div>
+  <div class="principle">
+    <h4>2. Discipline equals freedom</h4>
+    <p>The more disciplined our routines, the more free time and fun we earn. Structure creates space for joy.</p>
+  </div>
+  <div class="principle">
+    <h4>3. We are kind — always</h4>
+    <p>To each other, to friends, to strangers. Kindness is strength, not weakness.</p>
+  </div>
+  <div class="principle">
+    <h4>4. Ownership over excuses</h4>
+    <p>We own our mistakes. "I messed up and here's what I'll do differently" beats "it wasn't my fault" every time.</p>
+  </div>
+  <div class="principle">
+    <h4>5. Read every day</h4>
+    <p>Readers become leaders. Even 10 minutes of reading daily compounds into extraordinary knowledge over years.</p>
+  </div>
+  <div class="principle">
+    <h4>6. Family comes first</h4>
+    <p>We show up for each other. Dinner together, helping with homework, cheering at games — we are each other's biggest fans.</p>
+  </div>
+  <div class="principle">
+    <h4>7. Earn your screens</h4>
+    <p>Privileges come after responsibilities. Homework done, chores done, then you've earned your time.</p>
+  </div>
+  <div class="principle">
+    <h4>8. Gratitude is a daily practice</h4>
+    <p>Every night at dinner, each person shares one thing they're grateful for. It rewires the brain for positivity.</p>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3><div class="card-icon" style="background:var(--orange-light)">🌙</div> Evening Wind-Down (All Kids)</h3>
+    <ul class="checklist" data-group="evening">
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:15 PM</div><div class="cl-label">Family dinner together — gratitude round</div><div class="cl-sub">THE anchor of the day. Each person shares 1 good thing. No screens at the table.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">7:45</div><div class="cl-label">Kitchen cleanup — team effort</div><div class="cl-sub">Everyone has a role. Done in 10 min together.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">8:00</div><div class="cl-label">Arushan: Bath, story, bed by 8:15</div><div class="cl-sub">2 stories max. Consistent bedtime = better mornings.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">8:30</div><div class="cl-label">⭐ Family Standup — 5 min daily review (Anoshan + Anoshka)</div><div class="cl-sub">THE accountability moment. Go to Parent HQ tab and run through the standup together. Non-negotiable. Arushan is already in bed.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">8:45</div><div class="cl-label">Anoshka: Bed by 8:45</div><div class="cl-sub">Reading, drawing, journaling. No screens.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">9:00</div><div class="cl-label">Anoshan: Free time, then bed by 9:30</div><div class="cl-sub">Can read in bed until 9:30. Lights out = lights out.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-time">Nightly</div><div class="cl-label">Launch Pad prep — bags, clothes, shoes by the door</div><div class="cl-sub">Tomorrow's morning success starts tonight.</div></div></li>
+    </ul>
+  </div>
+
+  <button class="reset-btn" onclick="resetGroup('principles')">Reset Evening Checklist</button>
+</div>
+
+<!-- ===================== PARENT HQ ===================== -->
+<div id="parenthq" class="section">
+  <div class="card" style="background:linear-gradient(135deg,#1e40af,#7c3aed);color:white;border:none;">
+    <h3 style="color:white;font-size:1.15rem;">🎯 Parent HQ — Your Command Center</h3>
+    <p style="opacity:.85;font-size:.88rem;">This is where the system stays alive. The 5-minute family standup after dinner is the single most important habit in this entire OS. Everything else can flex — this doesn't.</p>
+  </div>
+
+  <!-- FAMILY STANDUP -->
+  <div class="card">
+    <h3><div class="card-icon" style="background:#fef9c3">⭐</div> Family Standup — Run This Every Night (~8:30 PM)</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">After dinner + cleanup, gather everyone for 5 minutes. Go kid by kid. Ask the 3 questions below. Mark the scores. That's it — 5 minutes, done.</p>
+
+    <div style="background:#f0f9ff;border-radius:10px;padding:16px;margin-bottom:16px;border-left:4px solid var(--accent);">
+      <h4 style="font-size:.95rem;margin-bottom:10px;">The 3 Questions (ask each kid):</h4>
+      <div style="font-size:.9rem;margin-bottom:8px;"><strong>1. "What did you crush today?"</strong><br><span style="color:var(--muted);font-size:.82rem;">Start positive. Celebrate effort, not just results. Did they finish homework? Read on the bus? Help a sibling?</span></div>
+      <div style="font-size:.9rem;margin-bottom:8px;"><strong>2. "What did you miss or skip?"</strong><br><span style="color:var(--muted);font-size:.82rem;">No judgment. Just honest accounting. "I didn't read on the bus" or "I forgot to make my bed." Owning it is the point.</span></div>
+      <div style="font-size:.9rem;"><strong>3. "What's your plan for tomorrow?"</strong><br><span style="color:var(--muted);font-size:.82rem;">One specific thing to do better. "I'll put my book in my bag tonight" or "I'll start homework right after snack." Concrete, not vague.</span></div>
+    </div>
+
+    <div class="tip"><strong>Parent role:</strong> You don't lecture. You ask, listen, and score. If they're honest about misses, praise the honesty. The standup only works if they feel safe being truthful — not if they fear getting scolded.</div>
+  </div>
+
+  <!-- DAILY SCORECARD -->
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--green-light)">📊</div> Daily Scorecard — Score Each Kid Tonight</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Tap each area to cycle: <strong style="color:var(--red)">0</strong> = missed, <strong style="color:#b45309">1</strong> = partial, <strong style="color:var(--green)">2</strong> = nailed it. Scores save automatically!</p>
+
+    <div class="kid-tabs">
+      <button class="kid-tab active-arjun" onclick="showKid('sc','arjun',this)">Anoshan</button>
+      <button class="kid-tab" onclick="showKid('sc','priya',this)">Anoshka</button>
+      <button class="kid-tab" onclick="showKid('sc','dev',this)">Arushan</button>
+    </div>
+
+    <div id="sc-arjun" class="kid-panel active"><div id="scorecard-anoshan"></div></div>
+    <div id="sc-priya" class="kid-panel"><div id="scorecard-anoshka"></div></div>
+    <div id="sc-dev" class="kid-panel"><div id="scorecard-arushan"></div></div>
+
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+      <button class="reset-btn" style="background:var(--green-light);color:var(--green);" onclick="saveToday()">✅ Save Today's Scores</button>
+      <button class="reset-btn" onclick="resetTodayScores()">Reset Today</button>
+    </div>
+  </div>
+
+  <!-- STREAKS & LEVELS -->
+  <div class="card">
+    <h3><div class="card-icon" style="background:#fef9c3">🔥</div> Streaks & Levels</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Consistency builds levels. Every "good day" (60%+) extends the streak. Levels unlock bigger rewards!</p>
+    <div id="streaksPanel"></div>
+  </div>
+
+  <!-- WEEKLY TREND -->
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--accent-light)">📈</div> This Week's Progress</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Visual history of daily scores. Watch the bars climb!</p>
+    <div class="kid-tabs">
+      <button class="kid-tab active-arjun" onclick="showKid('wk','arjun',this);renderWeekChart('anoshan')">Anoshan</button>
+      <button class="kid-tab" onclick="showKid('wk','priya',this);renderWeekChart('anoshka')">Anoshka</button>
+      <button class="kid-tab" onclick="showKid('wk','dev',this);renderWeekChart('arushan')">Arushan</button>
+    </div>
+    <div id="wk-arjun" class="kid-panel active"><div id="weekchart-anoshan"></div></div>
+    <div id="wk-priya" class="kid-panel"><div id="weekchart-anoshka"></div></div>
+    <div id="wk-dev" class="kid-panel"><div id="weekchart-arushan"></div></div>
+  </div>
+
+  <!-- MONTHLY HEATMAP -->
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--purple-light)">🗓️</div> Monthly Consistency Map</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Each square is a day. Green = great, yellow = okay, red = missed, grey = no data. See the pattern build over time.</p>
+    <div class="kid-tabs">
+      <button class="kid-tab active-arjun" onclick="showKid('hm','arjun',this);renderHeatmap('anoshan')">Anoshan</button>
+      <button class="kid-tab" onclick="showKid('hm','priya',this);renderHeatmap('anoshka')">Anoshka</button>
+      <button class="kid-tab" onclick="showKid('hm','dev',this);renderHeatmap('arushan')">Arushan</button>
+    </div>
+    <div id="hm-arjun" class="kid-panel active"><div id="heatmap-anoshan"></div></div>
+    <div id="hm-priya" class="kid-panel"><div id="heatmap-anoshka"></div></div>
+    <div id="hm-dev" class="kid-panel"><div id="heatmap-arushan"></div></div>
+  </div>
+
+  <!-- REWARD TRACKER -->
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--orange-light)">🎁</div> Reward Tracker — What You're Working Toward</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Rewards are earned, not given. Watch the progress bars fill up!</p>
+    <div id="rewardTracker"></div>
+  </div>
+
+  <!-- FAMILY LEADERBOARD -->
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--accent-light)">🏅</div> Family Leaderboard — This Week</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Friendly competition. Everyone's competing against their own best — but seeing each other's progress adds fuel.</p>
+    <div id="leaderboard"></div>
+  </div>
+
+  <!-- WEEKLY OVERVIEW -->
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--purple-light)">📅</div> Sunday Family Meeting (15 min)</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Every Sunday after dinner. Celebrate the week, address patterns, distribute rewards, and reset.</p>
+
+    <ul class="checklist" data-group="weekly-review">
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Review the weekly chart & heatmap together</div><div class="cl-sub">"Look how your week went! Who improved the most?" Celebrate growth, not just top scores.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Each kid: "What am I most proud of this week?"</div><div class="cl-sub">Let them own their wins. Don't tell them what to be proud of — ask.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Each kid: "What's one thing I want to do better next week?"</div><div class="cl-sub">Just one thing. Specific and doable. Write it down.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Distribute earned rewards from the Reward Tracker</div><div class="cl-sub">If they hit the milestone, they get the reward. No delays, no "maybe next week."</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Check streak & level progress</div><div class="cl-sub">"You're 3 days from Silver level!" — anticipation is powerful motivation.</div></div></li>
+    </ul>
+  </div>
+
+  <!-- WHY SYSTEMS FAIL -->
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--red-light)">🛡️</div> When the System Breaks (and It Will)</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px;">Every system breaks sometimes. Here's how to prevent a bad day from becoming a dead system:</p>
+
+    <div class="principle" style="background:linear-gradient(135deg,#fef2f2,#fee2e2);border-left-color:var(--red);">
+      <h4>The 2-Day Rule</h4>
+      <p>You can miss one day. Life happens. But never miss two in a row. If you skipped the standup last night, do it tonight no matter what. Two misses in a row is where habits go to die.</p>
+    </div>
+
+    <div class="principle" style="background:linear-gradient(135deg,#fef2f2,#fee2e2);border-left-color:var(--red);">
+      <h4>The Minimum Viable Standup</h4>
+      <p>Exhausted? Guests over? Crazy day? Do the 60-second version: one question per kid — "Score your day 1–10." That's it. Even a tiny check-in beats zero. Perfection is the enemy of consistency.</p>
+    </div>
+
+    <div class="principle" style="background:linear-gradient(135deg,#fef2f2,#fee2e2);border-left-color:var(--red);">
+      <h4>Monthly System Audit (1st Sunday)</h4>
+      <p>Once a month, ask yourself: "Is this system still working? What do I need to drop, add, or change?" Systems that never evolve become prisons. Be willing to tweak — that's not failure, it's intelligence.</p>
+    </div>
+  </div>
+
+  <!-- PARENT SELF-CARE -->
+  <div class="card">
+    <h3><div class="card-icon" style="background:var(--orange-light)">🔋</div> Parent Energy Check — You Can't Pour from Empty</h3>
+    <ul class="checklist" data-group="parent-energy">
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Did I sleep 7+ hours last night?</div><div class="cl-sub">Your patience and consistency run on sleep. This is infrastructure, not luxury.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Did I have 10 minutes of quiet today?</div><div class="cl-sub">Morning coffee, evening walk, anything. Recharge so you can show up fully.</div></div></li>
+      <li onclick="toggleCheck(this)"><div class="checkbox"></div><div class="cl-text"><div class="cl-label">Did I respond calmly or react emotionally today?</div><div class="cl-sub">Not a guilt trip — just awareness. Kids mirror your energy. Calm parent = calm home.</div></div></li>
+    </ul>
+  </div>
+
+  <button class="reset-btn" onclick="resetGroup('parenthq')">Reset All Parent HQ Checklists</button>
+</div>
+
+</div><!-- /container -->
+
+<div class="footer">
+  Shanmugarajah Family OS · Built with love · Review & update monthly
+</div>
+
+<script>
+// ========== DATE ==========
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now = new Date();
+document.getElementById('todayDate').textContent = days[now.getDay()] + ', ' + months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+
+// ========== NAVIGATION ==========
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ========== KID TABS ==========
+function showKid(section, kid, btn) {
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.kid-tab').forEach(b => {
+    b.className = 'kid-tab';
+  });
+  btn.classList.add('active-' + kid);
+
+  const container = parent.parentElement;
+  container.querySelectorAll('.kid-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById(section + '-' + kid);
+  if (panel) panel.classList.add('active');
+}
+
+// ========== CHECKLISTS ==========
+function toggleCheck(li) {
+  li.classList.toggle('done');
+  updateProgress();
+}
+
+function resetGroup(sectionId) {
+  const section = document.getElementById(sectionId);
+  section.querySelectorAll('.checklist li').forEach(li => li.classList.remove('done'));
+  updateProgress();
+}
+
+function updateProgress() {
+  const morning = document.getElementById('morning');
+  const allItems = morning.querySelectorAll('.checklist li');
+  const doneItems = morning.querySelectorAll('.checklist li.done');
+  const pct = allItems.length ? Math.round((doneItems.length / allItems.length) * 100) : 0;
+  document.getElementById('morningPct').textContent = pct + '%';
+  document.getElementById('morningBar').style.width = pct + '%';
+}
+
+// ========== MEALS ==========
+const mealPlan = [
+  { b: "Oatmeal with banana & honey + milk", l: "Turkey & cheese wraps + carrot sticks + apple", s: "Yogurt parfait with granola", d: "Chicken stir-fry with rice & veggies" },
+  { b: "Scrambled eggs on toast + orange juice", l: "Pasta salad with veggies + grapes", s: "Hummus with cucumber & pita", d: "Fish tacos with slaw & rice" },
+  { b: "Pancakes with berries + yogurt", l: "PB&J + cheese cubes + banana", s: "Trail mix (nuts, raisins, chocolate chips)", d: "Spaghetti bolognese with side salad" },
+  { b: "Cereal with milk + sliced strawberries", l: "Chicken quesadilla + bell pepper strips", s: "Apple slices with peanut butter", d: "Homemade pizza night — everyone makes their own" },
+  { b: "French toast + fruit salad", l: "Soup & grilled cheese sandwiches", s: "Smoothie (banana, spinach, berries)", d: "Butter chicken with naan & rice" },
+  { b: "Dosa with coconut chutney & sambar", l: "Rice & dal with papad + veggies", s: "Fruit plate & cheese", d: "Family BBQ or grill night" },
+  { b: "Idli with chutney + fruit", l: "Biryani with raita & salad", s: "Homemade cookies (bake together!)", d: "Roti, sabzi & dal — comfort meal" }
+];
+
+function switchMealDay(btn, dayIndex) {
+  btn.parentElement.querySelectorAll('.kid-tab').forEach(b => {
+    b.style.background = 'none';
+    b.style.borderColor = 'var(--border)';
+    b.style.color = 'var(--text)';
+  });
+  btn.style.background = 'var(--orange-light)';
+  btn.style.borderColor = 'var(--orange)';
+  btn.style.color = 'var(--orange)';
+  displayMeal(dayIndex);
+}
+
+function displayMeal(dayIndex) {
+  const m = mealPlan[dayIndex];
+  document.getElementById('meal-b').textContent = m.b;
+  document.getElementById('meal-l').textContent = m.l;
+  document.getElementById('meal-s').textContent = m.s;
+  document.getElementById('meal-d').textContent = m.d;
+}
+displayMeal(0);
+
+// ========== ACTIVITIES GRID ==========
+const defaultActivities = {
+  arjun: { 0:'Soccer 4-5pm', 1:'', 2:'Coding Club 4-5pm', 3:'', 4:'Soccer 4-5pm', 5:'Music lesson 10am', 6:'' },
+  priya: { 0:'', 1:'Dance 4-5pm', 2:'', 3:'Art class 4-5pm', 4:'', 5:'Swimming 11am', 6:'' },
+  dev: { 0:'', 1:'', 2:'Swim lesson 4pm', 3:'', 4:'', 5:'Soccer 9:30am', 6:'' }
+};
+const dayLabels = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+function buildActivityGrid() {
+  const grid = document.getElementById('activityGrid');
+  let html = '';
+  dayLabels.forEach(d => html += `<div class="day-header">${d}</div>`);
+  ['arjun','priya','dev'].forEach(kid => {
+    const colors = { arjun: 'var(--accent-light)', priya: 'var(--purple-light)', dev: 'var(--green-light)' };
+    const names = { arjun: 'An', priya: 'Ak', dev: 'Ar' };
+    for (let i = 0; i < 7; i++) {
+      const act = defaultActivities[kid][i];
+      html += `<div class="day-cell">
+        <span style="font-weight:700;font-size:.7rem;color:var(--muted);">${names[kid]}</span>
+        ${act ? `<div class="day-activity" style="background:${colors[kid]}">${act}</div>` : '<div style="font-size:.7rem;color:#cbd5e1;margin-top:4px;">—</div>'}
+      </div>`;
+    }
+  });
+  grid.innerHTML = html;
+}
+buildActivityGrid();
+
+// ========== HABITS ==========
+const habitData = {
+  arjun: ['Made bed', 'Read 15 min', 'Homework done', 'No screen before HW', 'Helped a sibling', 'Exercised 20 min', 'Gratitude shared'],
+  priya: ['Made bed', 'Read 15 min', 'Homework done', 'Practiced dance/art', 'Helped with chores', 'Kind act today', 'Gratitude shared'],
+  dev: ['Made bed (tried!)', 'Listened to story', 'Helped tidy toys', 'Tried new food', 'Said please/thanks', 'Played outside', 'Shared with sibling']
+};
+
+function buildHabits() {
+  ['arjun','priya','dev'].forEach(kid => {
+    const container = document.getElementById('habits-' + kid);
+    let html = '';
+    habitData[kid].forEach((habit, hi) => {
+      html += `<div class="habit-row">
+        <div class="habit-name">${habit}</div>
+        <div class="habit-dots">`;
+      for (let d = 0; d < 7; d++) {
+        html += `<div class="habit-dot" data-kid="${kid}" data-habit="${hi}" data-day="${d}" onclick="toggleHabit(this)">${dayLabels[d][0]}</div>`;
+      }
+      html += `</div><div class="habit-streak" id="streak-${kid}-${hi}">0/7</div></div>`;
+    });
+    container.innerHTML = html;
+  });
+}
+
+function toggleHabit(dot) {
+  dot.classList.toggle('filled');
+  const kid = dot.dataset.kid;
+  const habit = dot.dataset.habit;
+  const dots = document.querySelectorAll(`.habit-dot[data-kid="${kid}"][data-habit="${habit}"]`);
+  let count = 0;
+  dots.forEach(d => { if (d.classList.contains('filled')) count++; });
+  document.getElementById(`streak-${kid}-${habit}`).textContent = count + '/7';
+}
+
+function resetHabits() {
+  document.querySelectorAll('.habit-dot').forEach(d => d.classList.remove('filled'));
+  document.querySelectorAll('[id^="streak-"]').forEach(s => s.textContent = '0/7');
+}
+
+buildHabits();
+
+// ========== GAMIFIED SCORECARD SYSTEM ==========
+const scoreCategories = [
+  { id: 'morning', label: 'Morning Routine', icon: '🌅' },
+  { id: 'bus-am', label: 'Bus Time (AM)', icon: '🚌' },
+  { id: 'homework', label: 'Homework Done', icon: '📚' },
+  { id: 'screen-rules', label: 'Screen Rules', icon: '📱' },
+  { id: 'chores', label: 'Chores / Kitchen', icon: '🧹' },
+  { id: 'reading', label: 'Daily Reading', icon: '📖' },
+  { id: 'kindness', label: 'Kindness / Helping', icon: '💛' },
+  { id: 'bus-pm', label: 'Bus Time (PM)', icon: '🚌' },
+];
+
+const kidsConfig = [
+  { key: 'anoshan', name: 'Anoshan', color: '#2563eb', bg: '#dbeafe', initial: 'A' },
+  { key: 'anoshka', name: 'Anoshka', color: '#7c3aed', bg: '#ede9fe', initial: 'A' },
+  { key: 'arushan', name: 'Arushan', color: '#16a34a', bg: '#dcfce7', initial: 'A' }
+];
+
+const levels = [
+  { name: 'Starter', icon: '⚪', min: 0, reward: 'Starting the journey!' },
+  { name: 'Bronze', icon: '🥉', min: 3, reward: 'Choose tonight\'s dessert' },
+  { name: 'Silver', icon: '🥈', min: 7, reward: 'Pick a family movie night film' },
+  { name: 'Gold', icon: '🥇', min: 14, reward: 'Special outing of your choice' },
+  { name: 'Platinum', icon: '💎', min: 21, reward: 'A gift you\'ve been wanting' },
+  { name: 'Diamond', icon: '👑', min: 30, reward: 'You\'re a LEGEND — big family celebration' },
+];
+
+const rewards = [
+  { label: 'Choose dessert tonight', daysNeeded: 1, icon: '🍰' },
+  { label: '15 min bonus screen time', daysNeeded: 3, icon: '📱' },
+  { label: 'Pick the family movie', daysNeeded: 5, icon: '🎬' },
+  { label: 'Friend sleepover', daysNeeded: 7, icon: '🏠' },
+  { label: 'Special outing (your pick)', daysNeeded: 14, icon: '🎯' },
+  { label: 'A gift you\'ve been wanting', daysNeeded: 21, icon: '🎁' },
+  { label: 'Family celebration for YOU', daysNeeded: 30, icon: '🎉' },
+];
+
+function todayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function getHistory(kid) {
+  try { return JSON.parse(localStorage.getItem('pos-history-' + kid) || '{}'); }
+  catch { return {}; }
+}
+function saveHistory(kid, history) {
+  localStorage.setItem('pos-history-' + kid, JSON.stringify(history));
+}
+
+// Today's working scores (in memory)
+const todayScores = {};
+kidsConfig.forEach(k => {
+  todayScores[k.key] = {};
+  const hist = getHistory(k.key);
+  const today = hist[todayKey()];
+  scoreCategories.forEach(c => {
+    todayScores[k.key][c.id] = (today && today.scores && today.scores[c.id] !== undefined) ? today.scores[c.id] : -1;
+  });
+});
+
+function buildScorecardForKid(kid) {
+  const container = document.getElementById('scorecard-' + kid.key);
+  const maxScore = scoreCategories.length * 2;
+  let html = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+    <div style="width:36px;height:36px;border-radius:50%;background:${kid.color};color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;">${kid.initial}</div>
+    <span style="font-weight:700;font-size:1rem;">${kid.name}</span>
+    <span id="total-${kid.key}" style="margin-left:auto;font-size:.9rem;font-weight:600;color:#64748b;">— / ${maxScore}</span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));gap:6px;">`;
+
+  scoreCategories.forEach(cat => {
+    const val = todayScores[kid.key][cat.id];
+    let bg = '#f8fafc', border = '#e2e8f0', display = '—', txtColor = '#64748b';
+    if (val === 0) { bg = '#fef2f2'; border = '#fca5a5'; display = '0'; txtColor = '#dc2626'; }
+    else if (val === 1) { bg = '#fef9c3'; border = '#fcd34d'; display = '1'; txtColor = '#b45309'; }
+    else if (val === 2) { bg = '#dcfce7'; border = '#16a34a'; display = '2'; txtColor = '#16a34a'; }
+    html += `<div id="sc2-${kid.key}-${cat.id}" onclick="cycleScore2('${kid.key}','${cat.id}')"
+      style="padding:10px;border-radius:8px;border:2px solid ${border};cursor:pointer;text-align:center;transition:all .2s;background:${bg};user-select:none;">
+      <div style="font-size:.75rem;color:#64748b;margin-bottom:4px;">${cat.icon} ${cat.label}</div>
+      <div class="sv2" style="font-size:1.3rem;font-weight:800;color:${txtColor};">${display}</div>
+    </div>`;
+  });
+  html += '</div>';
+  container.innerHTML = html;
+  updateTodayTotal(kid.key);
+}
+
+function cycleScore2(kidKey, catId) {
+  const cur = todayScores[kidKey][catId];
+  const next = cur >= 2 ? 0 : cur + 1;
+  todayScores[kidKey][catId] = next;
+
+  const cell = document.getElementById(`sc2-${kidKey}-${catId}`);
+  const valEl = cell.querySelector('.sv2');
+  if (next === 0) { cell.style.background='#fef2f2'; cell.style.borderColor='#fca5a5'; valEl.textContent='0'; valEl.style.color='#dc2626'; }
+  else if (next === 1) { cell.style.background='#fef9c3'; cell.style.borderColor='#fcd34d'; valEl.textContent='1'; valEl.style.color='#b45309'; }
+  else { cell.style.background='#dcfce7'; cell.style.borderColor='#16a34a'; valEl.textContent='2'; valEl.style.color='#16a34a'; }
+  updateTodayTotal(kidKey);
+}
+
+function updateTodayTotal(kidKey) {
+  let total = 0, scored = 0;
+  const max = scoreCategories.length * 2;
+  scoreCategories.forEach(c => {
+    const v = todayScores[kidKey][c.id];
+    if (v >= 0) { total += v; scored++; }
+  });
+  const el = document.getElementById('total-' + kidKey);
+  if (scored === 0) { el.innerHTML = `<span style="color:#64748b">— / ${max}</span>`; return; }
+  const pct = Math.round((total / max) * 100);
+  let grade, color;
+  if (pct >= 85) { grade = '🟢 Amazing!'; color = '#16a34a'; }
+  else if (pct >= 70) { grade = '🟡 Great effort!'; color = '#b45309'; }
+  else if (pct >= 50) { grade = '🟠 Keep pushing!'; color = '#ea580c'; }
+  else { grade = '🔴 Tomorrow is a new day'; color = '#dc2626'; }
+  el.innerHTML = `<span style="color:${color};font-size:.95rem;">${total}/${max} — ${grade}</span>`;
+}
+
+function saveToday() {
+  const key = todayKey();
+  kidsConfig.forEach(kid => {
+    const hist = getHistory(kid.key);
+    let total = 0;
+    const sc = {};
+    scoreCategories.forEach(c => {
+      const v = todayScores[kid.key][c.id];
+      sc[c.id] = v >= 0 ? v : 0;
+      total += (v >= 0 ? v : 0);
+    });
+    hist[key] = { scores: sc, total: total, max: scoreCategories.length * 2, pct: Math.round((total / (scoreCategories.length * 2)) * 100) };
+    saveHistory(kid.key, hist);
+  });
+  renderAllVisuals();
+  alert('Scores saved! Great standup tonight. 💪');
+}
+
+function resetTodayScores() {
+  kidsConfig.forEach(kid => {
+    scoreCategories.forEach(c => { todayScores[kid.key][c.id] = -1; });
+    buildScorecardForKid(kid);
+  });
+}
+
+// ========== STREAKS & LEVELS ==========
+function calcStreak(kidKey) {
+  const hist = getHistory(kidKey);
+  const dates = Object.keys(hist).sort().reverse();
+  let streak = 0;
+  const today = todayKey();
+  // Check if today is scored
+  let checkDate = new Date();
+  for (let i = 0; i < 365; i++) {
+    const dk = checkDate.getFullYear() + '-' + String(checkDate.getMonth()+1).padStart(2,'0') + '-' + String(checkDate.getDate()).padStart(2,'0');
+    if (hist[dk] && hist[dk].pct >= 50) {
+      streak++;
+    } else if (i === 0) {
+      // today might not be scored yet — skip
+    } else {
+      break;
+    }
+    checkDate.setDate(checkDate.getDate() - 1);
+  }
+  return streak;
+}
+
+function calcTotalGoodDays(kidKey) {
+  const hist = getHistory(kidKey);
+  return Object.values(hist).filter(d => d.pct >= 50).length;
+}
+
+function getLevel(goodDays) {
+  let lvl = levels[0];
+  for (let i = levels.length - 1; i >= 0; i--) {
+    if (goodDays >= levels[i].min) { lvl = levels[i]; break; }
+  }
+  return lvl;
+}
+
+function getNextLevel(goodDays) {
+  for (let i = 0; i < levels.length; i++) {
+    if (goodDays < levels[i].min) return levels[i];
+  }
+  return null;
+}
+
+function renderStreaks() {
+  const container = document.getElementById('streaksPanel');
+  let html = '';
+  kidsConfig.forEach(kid => {
+    const streak = calcStreak(kid.key);
+    const goodDays = calcTotalGoodDays(kid.key);
+    const level = getLevel(goodDays);
+    const nextLvl = getNextLevel(goodDays);
+    const fireSize = Math.min(streak, 10);
+    const fires = streak > 0 ? '🔥'.repeat(Math.min(fireSize, 5)) : '💤';
+
+    html += `<div style="display:flex;align-items:center;gap:12px;padding:14px;background:${kid.bg};border-radius:10px;margin-bottom:8px;">
+      <div style="width:44px;height:44px;border-radius:50%;background:${kid.color};color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;">${kid.initial}</div>
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:.95rem;">${kid.name}</div>
+        <div style="font-size:.82rem;color:#64748b;">
+          ${level.icon} <strong>${level.name}</strong> · ${goodDays} good days total
+          ${nextLvl ? ` · <span style="color:${kid.color}">${nextLvl.min - goodDays} more to ${nextLvl.name} ${nextLvl.icon}</span>` : ' · MAX LEVEL!'}
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:1.6rem;font-weight:800;color:${kid.color};line-height:1;">${streak}</div>
+        <div style="font-size:.7rem;color:#64748b;">day streak</div>
+        <div style="font-size:.85rem;margin-top:2px;">${fires}</div>
+      </div>
+    </div>`;
+
+    // Level progress bar
+    if (nextLvl) {
+      const prevMin = level.min;
+      const progress = ((goodDays - prevMin) / (nextLvl.min - prevMin)) * 100;
+      html += `<div style="margin:-4px 0 12px 56px;">
+        <div style="display:flex;justify-content:space-between;font-size:.72rem;color:#64748b;margin-bottom:3px;">
+          <span>${level.icon} ${level.name}</span><span>${nextLvl.icon} ${nextLvl.name}</span>
+        </div>
+        <div style="height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;">
+          <div style="height:100%;width:${Math.min(progress,100)}%;background:${kid.color};border-radius:4px;transition:width .5s;"></div>
+        </div>
+        <div style="font-size:.72rem;color:${kid.color};margin-top:3px;font-weight:600;">🎁 Unlock: ${nextLvl.reward}</div>
+      </div>`;
+    }
+  });
+  container.innerHTML = html;
+}
+
+// ========== WEEKLY BAR CHART ==========
+function renderWeekChart(kidKey) {
+  const container = document.getElementById('weekchart-' + kidKey);
+  const hist = getHistory(kidKey);
+  const kid = kidsConfig.find(k => k.key === kidKey);
+  const maxScore = scoreCategories.length * 2;
+  const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  // Get this week's dates (Mon-Sun)
+  const today = new Date();
+  const dayOfWeek = today.getDay();
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((dayOfWeek + 6) % 7));
+
+  let html = '<div style="display:flex;align-items:flex-end;gap:6px;height:180px;padding:10px 0;">';
+
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    const dk = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const entry = hist[dk];
+    const isToday = dk === todayKey();
+    const dayLabel = dayNames[d.getDay()];
+    const dateLabel = d.getDate();
+
+    if (entry) {
+      const pct = entry.pct;
+      const barH = Math.max(pct * 1.4, 8);
+      let barColor = '#dc2626';
+      if (pct >= 85) barColor = '#16a34a';
+      else if (pct >= 70) barColor = '#65a30d';
+      else if (pct >= 50) barColor = '#ca8a04';
+      else if (pct >= 30) barColor = '#ea580c';
+
+      html += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div style="font-size:.75rem;font-weight:700;color:${barColor};">${pct}%</div>
+        <div style="width:100%;height:${barH}px;background:${barColor};border-radius:6px 6px 2px 2px;transition:height .4s;${isToday ? 'box-shadow:0 0 0 2px '+kid.color+';' : ''}"></div>
+        <div style="font-size:.72rem;font-weight:${isToday?'800':'500'};color:${isToday?kid.color:'#64748b'};">${dayLabel}</div>
+        <div style="font-size:.68rem;color:#94a3b8;">${dateLabel}</div>
+      </div>`;
+    } else {
+      html += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;">
+        <div style="font-size:.75rem;color:#cbd5e1;">—</div>
+        <div style="width:100%;height:8px;background:#f1f5f9;border-radius:6px 6px 2px 2px;"></div>
+        <div style="font-size:.72rem;font-weight:${isToday?'800':'500'};color:${isToday?kid.color:'#64748b'};">${dayLabel}</div>
+        <div style="font-size:.68rem;color:#94a3b8;">${dateLabel}</div>
+      </div>`;
+    }
+  }
+  html += '</div>';
+
+  // Week average
+  const weekEntries = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(monday); d.setDate(monday.getDate() + i);
+    const dk = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    if (hist[dk]) weekEntries.push(hist[dk].pct);
+  }
+  if (weekEntries.length > 0) {
+    const avg = Math.round(weekEntries.reduce((a,b) => a+b, 0) / weekEntries.length);
+    html += `<div style="text-align:center;padding:8px;background:${kid.bg};border-radius:8px;margin-top:8px;">
+      <span style="font-size:.85rem;font-weight:600;">Week Average: <strong style="color:${kid.color};font-size:1.1rem;">${avg}%</strong></span>
+      <span style="font-size:.8rem;color:#64748b;"> · ${weekEntries.length}/7 days scored</span>
+    </div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+// ========== MONTHLY HEATMAP ==========
+function renderHeatmap(kidKey) {
+  const container = document.getElementById('heatmap-' + kidKey);
+  const hist = getHistory(kidKey);
+  const kid = kidsConfig.find(k => k.key === kidKey);
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const monthName = months[month];
+  const firstDay = new Date(year, month, 1).getDay();
+
+  let html = `<div style="font-weight:600;font-size:.9rem;margin-bottom:8px;color:${kid.color};">${monthName} ${year}</div>`;
+  html += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;">';
+
+  // Day headers
+  ['S','M','T','W','T','F','S'].forEach(d => {
+    html += `<div style="text-align:center;font-size:.65rem;font-weight:600;color:#94a3b8;padding:2px;">${d}</div>`;
+  });
+
+  // Empty cells for offset
+  for (let i = 0; i < firstDay; i++) {
+    html += '<div></div>';
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dk = year + '-' + String(month+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    const entry = hist[dk];
+    const isToday = dk === todayKey();
+    let bg = '#f1f5f9', border = 'transparent', emoji = '';
+
+    if (entry) {
+      const pct = entry.pct;
+      if (pct >= 85) { bg = '#16a34a'; emoji = '⭐'; }
+      else if (pct >= 70) { bg = '#65a30d'; emoji = '✓'; }
+      else if (pct >= 50) { bg = '#ca8a04'; emoji = '~'; }
+      else { bg = '#dc2626'; emoji = '✗'; }
+    }
+
+    html += `<div style="width:100%;aspect-ratio:1;border-radius:6px;background:${bg};display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;color:${entry ? 'white' : '#94a3b8'};font-weight:600;${isToday ? 'box-shadow:0 0 0 2px '+kid.color+';' : ''}position:relative;">
+      ${d}
+      ${entry ? `<span style="font-size:.6rem;line-height:1;">${emoji}</span>` : ''}
+    </div>`;
+  }
+  html += '</div>';
+
+  // Monthly summary
+  let goodDays = 0, totalDays = 0;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dk = year + '-' + String(month+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+    if (hist[dk]) { totalDays++; if (hist[dk].pct >= 50) goodDays++; }
+  }
+  if (totalDays > 0) {
+    const rate = Math.round((goodDays / totalDays) * 100);
+    html += `<div style="display:flex;gap:12px;margin-top:10px;padding:8px;background:${kid.bg};border-radius:8px;font-size:.82rem;">
+      <span><strong style="color:#16a34a">${goodDays}</strong> good days</span>
+      <span><strong>${totalDays}</strong> days scored</span>
+      <span><strong style="color:${kid.color}">${rate}%</strong> success rate</span>
+    </div>`;
+  }
+
+  container.innerHTML = html;
+}
+
+// ========== REWARD TRACKER ==========
+function renderRewardTracker() {
+  const container = document.getElementById('rewardTracker');
+  let html = '';
+  kidsConfig.forEach(kid => {
+    const streak = calcStreak(kid.key);
+    html += `<div style="margin-bottom:16px;">
+      <div style="font-weight:700;font-size:.9rem;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
+        <div style="width:24px;height:24px;border-radius:50%;background:${kid.color};color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.7rem;">${kid.initial}</div>
+        ${kid.name} <span style="font-size:.78rem;color:#64748b;font-weight:500;">(${streak} day streak)</span>
+      </div>`;
+    rewards.forEach(r => {
+      const earned = streak >= r.daysNeeded;
+      const progress = Math.min((streak / r.daysNeeded) * 100, 100);
+      html += `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;">
+        <span style="font-size:1.1rem;width:24px;text-align:center;${earned ? '' : 'filter:grayscale(1);opacity:.4;'}">${r.icon}</span>
+        <div style="flex:1;">
+          <div style="font-size:.8rem;font-weight:${earned ? '700' : '500'};color:${earned ? kid.color : '#64748b'};${earned ? '' : ''}">${r.label} ${earned ? '✅' : ''}</div>
+          <div style="height:5px;background:#e2e8f0;border-radius:3px;margin-top:3px;overflow:hidden;">
+            <div style="height:100%;width:${progress}%;background:${earned ? '#16a34a' : kid.color};border-radius:3px;transition:width .5s;opacity:${earned ? 1 : 0.6};"></div>
+          </div>
+        </div>
+        <span style="font-size:.72rem;color:#64748b;white-space:nowrap;">${Math.min(streak, r.daysNeeded)}/${r.daysNeeded} days</span>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  container.innerHTML = html;
+}
+
+// ========== LEADERBOARD ==========
+function renderLeaderboard() {
+  const container = document.getElementById('leaderboard');
+  // Get this week's scores
+  const today = new Date();
+  const dayOfWeek = today.getDay();
+  const monday = new Date(today);
+  monday.setDate(today.getDate() - ((dayOfWeek + 6) % 7));
+
+  const board = kidsConfig.map(kid => {
+    const hist = getHistory(kid.key);
+    let weekTotal = 0, weekDays = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday); d.setDate(monday.getDate() + i);
+      const dk = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+      if (hist[dk]) { weekTotal += hist[dk].pct; weekDays++; }
+    }
+    return { ...kid, avg: weekDays > 0 ? Math.round(weekTotal / weekDays) : 0, days: weekDays, streak: calcStreak(kid.key) };
+  }).sort((a, b) => b.avg - a.avg);
+
+  const medals = ['🥇', '🥈', '🥉'];
+  let html = '';
+  board.forEach((kid, i) => {
+    const barW = Math.max(kid.avg, 5);
+    html += `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;${i < 2 ? 'border-bottom:1px solid #f1f5f9;' : ''}">
+      <span style="font-size:1.4rem;width:30px;text-align:center;">${medals[i] || ''}</span>
+      <div style="width:32px;height:32px;border-radius:50%;background:${kid.color};color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;">${kid.initial}</div>
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:.9rem;">${kid.name}</div>
+        <div style="height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;margin-top:4px;">
+          <div style="height:100%;width:${barW}%;background:${kid.color};border-radius:4px;transition:width .5s;"></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:1.1rem;font-weight:800;color:${kid.color};">${kid.avg}%</div>
+        <div style="font-size:.7rem;color:#64748b;">${kid.days} days · 🔥${kid.streak}</div>
+      </div>
+    </div>`;
+  });
+
+  if (board.every(k => k.days === 0)) {
+    html = '<div style="text-align:center;padding:20px;color:#94a3b8;font-size:.9rem;">No scores yet this week. Save tonight\'s standup to see the leaderboard!</div>';
+  }
+  container.innerHTML = html;
+}
+
+// ========== RENDER ALL ==========
+function renderAllVisuals() {
+  renderStreaks();
+  renderWeekChart('anoshan');
+  renderHeatmap('anoshan');
+  renderRewardTracker();
+  renderLeaderboard();
+}
+
+kidsConfig.forEach(k => buildScorecardForKid(k));
+renderAllVisuals();
+</script>
+</body>
+</html>

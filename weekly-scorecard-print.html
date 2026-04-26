@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weekly Scorecard — Shanmugarajah Family</title>
+<style>
+  @media print {
+    body { margin: 0; }
+    .no-print { display: none !important; }
+    @page { margin: 0.5in; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1e293b; padding: 20px; max-width: 800px; margin: 0 auto; }
+
+  .no-print { text-align: center; margin-bottom: 20px; }
+  .no-print button { padding: 10px 24px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  .no-print button:hover { background: #1d4ed8; }
+  .no-print p { font-size: .85rem; color: #64748b; margin-top: 8px; }
+
+  .header { text-align: center; margin-bottom: 16px; border-bottom: 3px solid #1e293b; padding-bottom: 12px; }
+  .header h1 { font-size: 1.4rem; }
+  .header p { font-size: .85rem; color: #64748b; }
+  .week-label { font-size: 1rem; font-weight: 600; margin-top: 6px; }
+
+  .kid-section { margin-bottom: 18px; page-break-inside: avoid; }
+  .kid-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; padding: 6px 10px; border-radius: 6px; }
+  .kid-header.anoshan { background: #dbeafe; }
+  .kid-header.anoshka { background: #ede9fe; }
+  .kid-header.arushan { background: #dcfce7; }
+  .kid-header h2 { font-size: 1rem; }
+  .kid-header .goal { font-size: .78rem; color: #64748b; margin-left: auto; font-style: italic; }
+
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: center; }
+  th { background: #f8fafc; font-weight: 600; font-size: .75rem; color: #64748b; }
+  td:first-child { text-align: left; font-weight: 500; width: 140px; }
+  .total-row td { background: #f8fafc; font-weight: 700; }
+  .score-cell { width: 32px; height: 24px; }
+  .grade-cell { font-size: .78rem; }
+
+  .legend { display: flex; gap: 16px; justify-content: center; margin: 12px 0; font-size: .78rem; color: #64748b; }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .dot-green { background: #dcfce7; border: 1px solid #16a34a; }
+  .dot-yellow { background: #fef9c3; border: 1px solid #ca8a04; }
+  .dot-red { background: #fef2f2; border: 1px solid #dc2626; }
+
+  .standup-box { border: 2px dashed #cbd5e1; border-radius: 8px; padding: 12px; margin-top: 12px; page-break-inside: avoid; }
+  .standup-box h3 { font-size: .9rem; margin-bottom: 8px; }
+  .standup-line { display: flex; gap: 8px; margin-bottom: 10px; font-size: .82rem; }
+  .standup-line .q { font-weight: 600; white-space: nowrap; }
+  .standup-line .line { flex: 1; border-bottom: 1px solid #e2e8f0; }
+
+  .footer { text-align: center; margin-top: 16px; font-size: .75rem; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <button onclick="window.print()">🖨️ Print This Scorecard</button>
+  <p>Print and stick on the fridge. Fill in with markers during the nightly standup.</p>
+</div>
+
+<div class="header">
+  <h1>Shanmugarajah Family — Weekly Scorecard</h1>
+  <p>Score each area: 2 = nailed it, 1 = partial, 0 = missed</p>
+  <div class="week-label">Week of: ____________________</div>
+</div>
+
+<div class="legend">
+  <span><div class="dot dot-green"></div> 2 = Nailed it</span>
+  <span><div class="dot dot-yellow"></div> 1 = Partial</span>
+  <span><div class="dot dot-red"></div> 0 = Missed</span>
+</div>
+
+<div class="kid-section">
+  <div class="kid-header anoshan">
+    <h2>🔵 Anoshan (13)</h2>
+    <div class="goal">This week's goal: _________________________</div>
+  </div>
+  <table>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Total</th></tr>
+    <tr><td>🌅 Morning Routine</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>🚌 Bus Time (AM)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>📚 Homework Done</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>📱 Screen Rules</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>🧹 Chores / Kitchen</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>📖 Daily Reading</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>💛 Kindness / Helping</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>🚌 Bus Time (PM)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="total-row"><td>Day Total (/16)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="grade-cell">/112</td></tr>
+    <tr class="total-row"><td>Day Grade</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<div class="kid-section">
+  <div class="kid-header anoshka">
+    <h2>🟣 Anoshka (10)</h2>
+    <div class="goal">This week's goal: _________________________</div>
+  </div>
+  <table>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Total</th></tr>
+    <tr><td>🌅 Morning Routine</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>🚌 Bus Time (AM)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>📚 Homework Done</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>📱 Screen Rules</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>🧹 Chores / Kitchen</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>📖 Daily Reading</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>💛 Kindness / Helping</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>🚌 Bus Time (PM)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="total-row"><td>Day Total (/16)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="grade-cell">/112</td></tr>
+    <tr class="total-row"><td>Day Grade</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<div class="kid-section">
+  <div class="kid-header arushan">
+    <h2>🟢 Arushan (5)</h2>
+    <div class="goal">This week's goal: _________________________</div>
+  </div>
+  <table>
+    <tr><th></th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Total</th></tr>
+    <tr><td>🌅 Morning Routine</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>🧹 Helped Tidy Up</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>📖 Listened to Story</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>🍽️ Tried New Food</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>🙏 Said Please/Thanks</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>🏃 Played Outside</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>💛 Shared with Sibling</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="total-row"><td>Day Total (/14)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="grade-cell">/98</td></tr>
+    <tr class="total-row"><td>Day Grade</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+<div class="standup-box">
+  <h3>📝 Sunday Review Notes</h3>
+  <div class="standup-line"><span class="q">Biggest family win this week:</span><div class="line"></div></div>
+  <div class="standup-line"><span class="q">What needs to improve:</span><div class="line"></div></div>
+  <div class="standup-line"><span class="q">Next week's focus:</span><div class="line"></div></div>
+  <div class="standup-line"><span class="q">Reward earned by:</span><div class="line"></div></div>
+</div>
+
+<div class="footer">
+  Shanmugarajah Family OS · Print new scorecard every Sunday · Keep old ones in a folder — you'll love looking back
+</div>
+
+</body>
+</html>
